@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funny Love</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:linear-gradient(135deg,#000000,#1a001a);
+color:white;
+text-align:center;
+font-family:Arial, sans-serif;
+overflow:hidden;
+}
+
+.container{
+margin-top:60px;
+padding:20px;
+animation:fadeIn 1.5s ease-in-out;
+}
+
+h1{
+font-size:clamp(20px,5vw,30px);
+margin-bottom:20px;
+min-height:60px;
+transition:0.5s;
+}
+
+img{
+width:clamp(180px,60vw,250px);
+height:auto;
+margin:20px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(255,0,128,0.6);
+transition:transform 0.5s ease;
+}
+
+img:hover{
+transform:scale(1.05);
+}
+
+button{
+padding:12px 25px;
+font-size:clamp(14px,4vw,18px);
+margin:10px;
+cursor:pointer;
+border:none;
+border-radius:30px;
+transition:0.3s;
+}
+
+#yesBtn{
+background:#ff0080;
+color:white;
+box-shadow:0 0 15px #ff0080;
+}
+
+#yesBtn:hover{
+transform:scale(1.1);
+background:#ff3399;
+}
+
+#noBtn{
+background:#444;
+color:white;
+}
+
+#noBtn:hover{
+background:#666;
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);opacity:1;}
+100%{transform:translateY(100vh);opacity:0;}
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1 id="text"></h1>
+
+<img id="funnyImg" src="" alt="funny">
+
+<br>
+
+<button id="yesBtn" onclick="next()">Yes ❤️</button>
+<button id="noBtn" onmouseover="move()">No 😢</button>
+</div>
+
+<script>
+
+let step = 0;
+
+let messages = [
+"Hey, what’s up? <br> Can I tell you something? 😊",
+"Promise you won’t laugh? <br> I want to tell you something 😊",
+"I love you… Will you be mine? 💖"
+];
+
+let images = [
+"Screenshot_2.jpg",
+"2.jpg",
+"33.jpg"
+];
+
+let text = document.getElementById("text");
+let img = document.getElementById("funnyImg");
+let noBtn = document.getElementById("noBtn");
+
+function show(){
+text.innerHTML = messages[step];
+img.src = images[step];
+resetNoButton();
+}
+
+function next(){
+step++;
+if(step < messages.length){
+show();
+}else{
+finalLove();
+}
+}
+
+function move(){
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*(window.innerWidth-100)+"px";
+noBtn.style.top=Math.random()*(window.innerHeight-50)+"px";
+}
+
+function resetNoButton(){
+noBtn.style.position="static";
+}
+
+function finalLove(){
+document.body.innerHTML=
+"<h1 style='margin-top:120px;font-size:clamp(22px,6vw,40px);animation:fadeIn 1s;'>💖 YAYYYYY 💖 <br><br> 💖 I knew you would never reject me 💖 <br><br> 💖 I love you so much 💖</h1>";
+setInterval(createHeart,150);
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+20+"px";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},4000);
+}
+
+show();
+
+</script>
+
+</body>
+</html>
